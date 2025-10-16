@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>学習時間記録</title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="content-wrapper">
+        <div class="form_section">
+          <div class="content">
+            <p>学習内容</p>
+            <input type="text" />
+          </div>
+          <div class="time">
+            <p>学習時間</p>
+            <input type="number" />
+          </div>
+        </div>
+        <div class="output_section">
+          <p>時間</p>
+          <label id="outputLearning">入力されている学習内容：</label><br />
+          <label id="outputStudy">入力されている勉強内容：</label>
+          <div class="list"></div>
+        </div>
+        <button onclick="getForm()">登録</button>
+        <div id="errorMsg" style="color: red; margin-top: 8px"></div>
+        <p id="total">合計時間：0/1000(h)</p>
+      </div>
+    </div>
+
+    <script>
+      let totalTime = 0;
+      function getForm() {
+        // エラー表示用要素
+        const errorDiv = document.getElementById("errorMsg");
+        errorDiv.textContent = "";
+
+        // 学習内容を取得して反映
+        const learningValue = document.querySelector(".content input").value;
+        const listDiv = document.querySelector(".list");
+        // 学習内容が入力されていない場合、エラーを出す
+        if (learningValue === "") {
+          errorDiv.textContent = "入力されていない項目があります";
+          return;
+        }
+
+        document.getElementById("outputLearning").textContent =
+          "入力されている学習内容：" + learningValue;
+
+        // 学習時間を取得して反映
+        const learningTime = Number(
+          document.querySelector(".time input").value
+        );
+        //学習時間が入力されていない場合、エラーを出す
+        if (learningTime === 0) {
+          errorDiv.textContent = "入力されていない項目があります";
+          return;
+        }
+        document.getElementById("outputStudy").textContent =
+          "入力されている学習時間：" + learningTime;
+
+        // 学習時間を加算
+        totalTime += learningTime;
+        document.getElementById("total").textContent =
+          "合計時間：" + totalTime + "/1000(h)";
+
+        // 入力内容と時間を保持
+        const newItem = document.createElement("div");
+        newItem.textContent = `${learningValue} ${learningTime}`;
+        listDiv.appendChild(newItem);
+
+        // 入力内容をリセット
+        document.querySelector(".content input").value = "";
+        document.querySelector(".time input").value = "";
+      }
+    </script>
+  </body>
+</html>
